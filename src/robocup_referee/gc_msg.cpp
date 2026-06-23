@@ -54,7 +54,12 @@ void GCMsg::update_from_message(const char* buffer, unsigned int n)
   if (n >= sizeof(RoboCupGameControlData))
   {
     memcpy(header, buffer, sizeof(RoboCupGameControlData));
-    last_update.update();
+    if ((version != GAMECONTROLLER_STRUCT_VERSION) || (strncmp(header, GAMECONTROLLER_STRUCT_HEADER, 4) != 0))
+    {
+      std::cerr << "gc_msg.cpp: Received data with wrong header or version" << std::endl;
+    }
+    else
+      last_update.update();
   }
 }
 
