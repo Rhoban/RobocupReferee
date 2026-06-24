@@ -30,8 +30,9 @@ GCMsg::FreeKickType GCMsg::freeKick() const
     case SET_PLAY_DIRECT_FREE_KICK:
     case SET_PLAY_CORNER_KICK:
     case SET_PLAY_GOAL_KICK:
-    case SET_PLAY_PENALTY_KICK:
       return FreeKickType::Direct;
+    case SET_PLAY_PENALTY_KICK:
+      return FreeKickType::PenaltyKick;
     case SET_PLAY_INDIRECT_FREE_KICK:
     case SET_PLAY_THROW_IN:
       return FreeKickType::Indirect;

@@ -24,6 +24,7 @@ public:
     None,
     Indirect,
     Direct,
+    PenaltyKick,
   };
   FreeKickType freeKick() const;
 };
