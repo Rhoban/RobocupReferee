@@ -5,6 +5,7 @@
 
 #include "rhoban_utils/sockets/udp_broadcast.h"
 #include "robocup_referee/gc_msg.h"
+#include <mutex>
 
 namespace robocup_referee
 {
@@ -22,28 +23,31 @@ public:
   static const int protocolVersion = 12;
   static const int protocolReturnVersion = 2;
 
-  RefereeClient(int portNo = 3838, int portSend = 3939) : _portNo(portNo), _portSend(portSend){};
+  RefereeClient(int portNo = 3838, int portSend = 3939) : _portNo(portNo), _portSend(portSend) {};
   virtual ~RefereeClient();
 
   void start();
   /*! method called during thread loop alowing sublasses to do some work.
-  */
+   */
   virtual void tick();
   virtual void execute(void);
-  virtual bool isIPValid(const std::string &ip);
+  virtual bool isIPValid(const std::string& ip);
   void setState(uint8_t teamId, uint8_t myId, uint8_t message);
 
   /**
    * Called just before sending the return packet to the GC.
    * Subclasses can override this to fill pose, ball and fallen fields.
    */
-  virtual void fillReturnData(RoboCupGameControlReturnData& /*m*/) {}
+  virtual void fillReturnData(RoboCupGameControlReturnData& /*m*/)
+  {
+  }
 
   uint8_t _myTeamId;
   uint8_t _myId;
   uint8_t _message;
+  std::mutex _mutex;
 
-  GCMsg& getGameState();
+  GCMsg getGameState();
 };
 
 }  // namespace robocup_referee

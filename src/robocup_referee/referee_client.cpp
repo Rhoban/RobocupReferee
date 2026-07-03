@@ -64,6 +64,7 @@ void RefereeClient::execute(void)
     {
       if (isIPValid(ip))
       {
+        std::lock_guard<std::mutex> lock(_mutex);
         gamecontroller_ip = ip;
         buffer[n] = '\0';
         _gamedata.update_from_message(buffer, n);
@@ -93,8 +94,9 @@ void RefereeClient::setState(uint8_t teamId, uint8_t myId, uint8_t message)
   _message = message;
 }
 
-GCMsg& RefereeClient::getGameState()
+GCMsg RefereeClient::getGameState()
 {
+  std::lock_guard<std::mutex> lock(_mutex);
   return _gamedata;
 }
 
